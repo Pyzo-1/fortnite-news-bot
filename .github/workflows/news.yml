@@ -1,0 +1,40 @@
+name: Fortnite News
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write             # to save state.json back to the repo
+
+concurrency:
+  group: fortnite-news
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Fortnite news and post to Discord
+        env:
+          WEBHOOK_SHOP: ${{ secrets.WEBHOOK_SHOP }}
+          WEBHOOK_NEWS: ${{ secrets.WEBHOOK_NEWS }}
+          WEBHOOK_LEAKS: ${{ secrets.WEBHOOK_LEAKS }}
+          WEBHOOK_STATUS: ${{ secrets.WEBHOOK_STATUS }}
+          PING_ROLE_ID: ${{ secrets.PING_ROLE_ID }}
+        run: python bot.py
+
+      - name: Save what was posted
+        run: |
+          git config user.name "fortnite-news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "update state" && git push)
