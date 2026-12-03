@@ -1,4 +1,4 @@
-"""Fortnite news -> Discord webhooks.
+﻿"""Fortnite news -> Discord webhooks.
 
 Posts, each to its own channel:
   - item shop      (once per daily rotation)       fortnite-api.com
@@ -84,7 +84,7 @@ def post(cfg, hook_key, content=None, embeds=None):
         why = "DRY_RUN" if cfg.get("DRY_RUN") else f"no {hook_key} set"
         titles = [e.get("title") for e in embeds or []]
         print(f"[{why}] would post to {hook_key}: {content or ''} {titles}")
-        return
+        return True
     data = json.dumps(payload).encode("utf-8")
     for attempt in range(3):
         req = urllib.request.Request(url, data=data, method="POST",
@@ -92,13 +92,14 @@ def post(cfg, hook_key, content=None, embeds=None):
         try:
             urllib.request.urlopen(req, timeout=30).close()
             time.sleep(1.2)  # stay under Discord webhook rate limits
-            return
+            return True
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 time.sleep(float(json.loads(e.read() or b"{}").get("retry_after", 2)) + 0.5)
                 continue
             print(f"Discord error {e.code} on {hook_key}: {e.read()[:200]!r}", file=sys.stderr)
-            return
+            return False
+    return False
 
 
 def ping(cfg):
@@ -162,14 +163,15 @@ def check_shop(cfg, state):
     embeds = []
     for i, page in enumerate(pages[:10]):
         embeds.append({
-            "title": f"🛒 Item Shop - {day}" + (f" ({i + 1}/{len(pages)})" if len(pages) > 1 else ""),
+            "title": f"ðŸ›’ Item Shop - {day}" + (f" ({i + 1}/{len(pages)})" if len(pages) > 1 else ""),
             "description": page,
             "color": COLORS["shop"],
             "footer": {"text": f"{len(seen)} items in the shop today"},
         })
-    for group in chunks(embeds, 10):
-        post(cfg, "WEBHOOK_SHOP", embeds=group)
-    state["shop_date"] = date
+    # one embed per message: Discord caps a whole message at 6000 characters
+    ok = all([post(cfg, "WEBHOOK_SHOP", embeds=[e]) for e in embeds])
+    if ok:
+        state["shop_date"] = date
 
 
 # ---------- in-game news ----------
@@ -182,7 +184,7 @@ def check_news(cfg, state, first_run):
     if not first_run:
         for m in new:
             embed = {
-                "title": f"📰 {m.get('title') or 'Fortnite News'}",
+                "title": f"ðŸ“° {m.get('title') or 'Fortnite News'}",
                 "description": m.get("body") or "",
                 "color": COLORS["news"],
             }
@@ -205,19 +207,19 @@ def check_leaks(cfg, state, first_run):
     if not first_run and new:
         build = data.get("build") or "new update"
         post(cfg, "WEBHOOK_LEAKS",
-             content=f"🔓 **{len(new)} new cosmetics found in the files** ({build})")
+             content=f"ðŸ”“ **{len(new)} new cosmetics found in the files** ({build})")
         embeds = []
         for it in new[:40]:
             rarity = ((it.get("rarity") or {}).get("value") or "").lower()
             embeds.append({
                 "title": it.get("name") or it.get("id"),
-                "description": f"{(it.get('type') or {}).get('displayValue', '')} • "
+                "description": f"{(it.get('type') or {}).get('displayValue', '')} â€¢ "
                                f"{(it.get('rarity') or {}).get('displayValue', '')}\n"
                                f"{it.get('description') or ''}",
                 "thumbnail": {"url": (it.get("images") or {}).get("icon")},
                 "color": RARITY_COLORS.get(rarity, COLORS["leaks"]),
             })
-        for group in chunks(embeds, 10):
+        for group in chunks(embeds, 5):
             post(cfg, "WEBHOOK_LEAKS", embeds=group)
         if len(new) > 40:
             post(cfg, "WEBHOOK_LEAKS", content=f"...and {len(new) - 40} more.")
@@ -257,7 +259,7 @@ def check_status(cfg, state, first_run):
         for _, inc, upd in to_post[-10:]:
             status = upd.get("status", "")
             ok = status in ("resolved", "completed", "postmortem")
-            emoji = "✅" if ok else ("🛠️" if inc.get("impact") == "maintenance" else "⚠️")
+            emoji = "âœ…" if ok else ("ðŸ› ï¸" if inc.get("impact") == "maintenance" else "âš ï¸")
             post(cfg, "WEBHOOK_STATUS", content=None if ok else ping(cfg), embeds=[{
                 "title": f"{emoji} {inc.get('name')}",
                 "description": f"**{status.replace('_', ' ').title()}**\n{upd.get('body') or ''}"[:4000],
