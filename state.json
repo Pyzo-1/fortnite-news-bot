@@ -77,6 +77,7 @@
     "EID_GardenTidy_Intro",
     "EID_HardReset",
     "EID_HardReset_Intro",
+    "EID_HugeLeap",
     "EID_ManicCarnival",
     "EID_ManicCarnival_Intro",
     "EID_MarkedBullet",
@@ -197,7 +198,7 @@
     "Wrap_SwanSmog",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "5820c8ec4b788166",
+  "leaks_hash": "88958e68575ff505",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
@@ -217,7 +218,7 @@
     "c7fe09441558b6eea60f3cd6eb3a0de8",
     "f8efaee6507070ef0778f325b8ebd0a5"
   ],
-  "shop_date": "2026-12-06T00:00:00Z",
+  "shop_date": "2026-12-07T00:00:00Z",
   "status_update_ids": [
     "02l0r4zmm5fk",
     "0fcg902pyrj6",
