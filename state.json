@@ -29,6 +29,7 @@
     "Backpack_SwanSmog_Mic",
     "Backpack_TinkerHale",
     "Backpack_ToteYurt",
+    "Backpack_TromboneWandReward",
     "Character_BeepPrime",
     "Character_CedarHaze",
     "Character_ChillyPaw",
@@ -165,6 +166,7 @@
     "Shoes_MarlinYeast",
     "Spray_ChromaBlast",
     "Spray_ChromaBlast2",
+    "Spray_DashCrumpled",
     "Spray_GardenTidy",
     "Spray_GardenTidy2",
     "Spray_HardReset",
@@ -198,7 +200,7 @@
     "Wrap_SwanSmog",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "88958e68575ff505",
+  "leaks_hash": "25e82885efe59f01",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
