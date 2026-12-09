@@ -1,4 +1,4 @@
-﻿name: Fortnite News
+name: Fortnite News
 
 on:
   schedule:
@@ -29,6 +29,7 @@ jobs:
           WEBHOOK_NEWS: ${{ secrets.WEBHOOK_NEWS }}
           WEBHOOK_LEAKS: ${{ secrets.WEBHOOK_LEAKS }}
           WEBHOOK_STATUS: ${{ secrets.WEBHOOK_STATUS }}
+          WEBHOOK_COMP: ${{ secrets.WEBHOOK_COMP }}
           PING_ROLE_ID: ${{ secrets.PING_ROLE_ID }}
         run: python bot.py
 

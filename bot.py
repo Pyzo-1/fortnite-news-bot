@@ -1,4 +1,4 @@
-﻿"""Fortnite news -> Discord webhooks.
+"""Fortnite news -> Discord webhooks.
 
 Posts, each to its own channel:
   - item shop      (once per daily rotation)       fortnite-api.com
@@ -8,7 +8,7 @@ Posts, each to its own channel:
 
 Run once per check (GitHub Actions runs it every 15 min). Remembers what it
 already posted in state.json. Webhook URLs come from environment variables:
-  WEBHOOK_SHOP, WEBHOOK_NEWS, WEBHOOK_LEAKS, WEBHOOK_STATUS
+  WEBHOOK_SHOP, WEBHOOK_NEWS, WEBHOOK_LEAKS, WEBHOOK_STATUS, WEBHOOK_COMP
 Optional:
   PING_ROLE_ID   role to ping on server-status and news posts
   DRY_RUN=1      print instead of posting
@@ -29,6 +29,7 @@ UA = "fortnite-news-bot/1.0"
 COLORS = {
     "shop": 0x00B4FF,
     "news": 0x9D4DFF,
+    "comp": 0xFFC400,
     "leaks": 0xFF3D7F,
     "status_bad": 0xFF4040,
     "status_ok": 0x3DDC84,
@@ -46,7 +47,7 @@ def load_config():
     if CONFIG_FILE.exists():
         cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig")))
     for key in ("WEBHOOK_SHOP", "WEBHOOK_NEWS", "WEBHOOK_LEAKS",
-                "WEBHOOK_STATUS", "PING_ROLE_ID", "DRY_RUN"):
+                "WEBHOOK_STATUS", "WEBHOOK_COMP", "PING_ROLE_ID", "DRY_RUN"):
         if os.environ.get(key):
             cfg[key] = os.environ[key]
     return cfg
@@ -270,6 +271,41 @@ def check_status(cfg, state, first_run):
     state["status_update_ids"] = sorted(posted | {u["id"] for _, _, u in to_post})[-500:]
 
 
+# ---------- competitive (new tournaments from Epic's game content) ----------
+
+def check_comp(cfg, state):
+    if not cfg.get("WEBHOOK_COMP") and not cfg.get("DRY_RUN"):
+        return  # no #competitive webhook yet: start tracking once it's added
+    page = get_json("https://fortnitecontent-website-prod07.ol.epicgames.com"
+                    "/content/api/pages/fortnite-game")
+    tours = ((page.get("tournamentinformation") or {}).get("tournament_info") or {}).get("tournaments") or []
+    tours = [t for t in tours if t.get("tournament_display_id")]
+    seeded = "comp_ids" in state
+    posted = set(state.get("comp_ids", []))
+    new = [t for t in tours if t["tournament_display_id"] not in posted]
+    if seeded:
+        for t in new[:10]:
+            title = t.get("long_format_title") or " ".join(
+                x for x in (t.get("title_line_1"), t.get("title_line_2")) if x) or t["tournament_display_id"]
+            lines = [x for x in (t.get("schedule_info"), t.get("flavor_description"),
+                                 t.get("details_description")) if x]
+            embed = {
+                "title": f"\U0001F3C6 New tournament: {title}",
+                "description": "\n\n".join(lines)[:4000],
+                "color": COLORS["comp"],
+                "footer": {"text": "Check the Compete tab in Fortnite for times"},
+            }
+            img = t.get("square_poster_image") or t.get("loading_screen_image") or t.get("poster_front_image")
+            if img:
+                embed["image"] = {"url": img}
+            if not post(cfg, "WEBHOOK_COMP", content=ping(cfg), embeds=[embed]):
+                return  # try the rest next run
+            posted.add(t["tournament_display_id"])
+    else:
+        posted |= {t["tournament_display_id"] for t in tours}
+    state["comp_ids"] = sorted(posted)
+
+
 # ---------- main ----------
 
 def main():
@@ -281,7 +317,8 @@ def main():
     for name, fn in (("shop", lambda: check_shop(cfg, state)),
                      ("news", lambda: check_news(cfg, state, first_run)),
                      ("leaks", lambda: check_leaks(cfg, state, first_run)),
-                     ("status", lambda: check_status(cfg, state, first_run))):
+                     ("status", lambda: check_status(cfg, state, first_run)),
+                     ("competitive", lambda: check_comp(cfg, state))):
         try:
             fn()
         except Exception as e:  # one source failing shouldn't stop the others
