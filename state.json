@@ -647,6 +647,7 @@
     "EID_HotRanchRip",
     "EID_HotRanchTilt",
     "EID_HugeLeap",
+    "EID_LandLubbers",
     "EID_ManicCarnival",
     "EID_ManicCarnival_Intro",
     "EID_MarkedBullet",
@@ -782,7 +783,7 @@
     "Wrap_SwanSmog",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "c445784cdb4bcd03",
+  "leaks_hash": "ddaa596cd07f1e34",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
