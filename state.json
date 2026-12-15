@@ -632,6 +632,7 @@
     "Contrail_MarkedBullet",
     "Contrail_SproutKeep",
     "Contrail_TinkerHale",
+    "EID_BatSignal",
     "EID_BrainFlame",
     "EID_CedarHaze",
     "EID_ChromaBlast",
@@ -785,7 +786,7 @@
     "Wrap_SwanSmog",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "5a5d19ceb2876db3",
+  "leaks_hash": "724f1c4e392abc9c",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
@@ -793,6 +794,7 @@
     "13fc7470343d3ab0cfc99a28af2867ae",
     "18dadd4eeb8064eceab148ec43e2424f",
     "1952bc392251df6bfa3f10466c14d54a",
+    "1e86321a17d559d239ac14435f987bd1",
     "2335782efe085af1bcafb69d119d5b12",
     "312df151d23255c796d464d4bb28c2a3",
     "592a25132753c75c4e7114cef89caca5",
@@ -808,6 +810,7 @@
     "c7fe09441558b6eea60f3cd6eb3a0de8",
     "df248a2b12af627abb747c589fac8f42",
     "dff9e7f54887fd0cfb2d2aba94194c6b",
+    "e9ad3ddb29d1cf315d85e661c4867e73",
     "ea9fc26b5634aab09943134106d1b2ce",
     "f8efaee6507070ef0778f325b8ebd0a5"
   ],
