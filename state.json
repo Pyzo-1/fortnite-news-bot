@@ -683,6 +683,7 @@
     "Contrail_TinkerHale",
     "EID_BatSignal",
     "EID_BrainFlame",
+    "EID_CashCraze",
     "EID_CedarHaze",
     "EID_ChromaBlast",
     "EID_ChromaBlast_Intro",
@@ -888,7 +889,7 @@
     "Wrap_SwanSmog",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "18fca51698620b50",
+  "leaks_hash": "1a067e9f3e335d52",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
