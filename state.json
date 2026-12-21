@@ -717,6 +717,7 @@
     "EID_MarkedBullet",
     "EID_MarkedBullet_Intro",
     "EID_MidnightGala",
+    "EID_MoonBeams",
     "EID_MowerSeemRide",
     "EID_MowerSeemSoot",
     "EID_ShoeShine",
@@ -904,7 +905,7 @@
     "Wrap_SwanSmog",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "39bfa701d0fd06ac",
+  "leaks_hash": "4128d540b4a59739",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
