@@ -718,6 +718,7 @@
     "EID_ChromaBlast",
     "EID_ChromaBlast_Intro",
     "EID_CleverMagnet",
+    "EID_CourtCase",
     "EID_CrayonGush",
     "EID_DashCrumpled",
     "EID_DosageUnseen",
@@ -945,7 +946,7 @@
     "Wrap_TrapsOven",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "c0701f384a6dc611",
+  "leaks_hash": "93ea3ec89a4744da",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
