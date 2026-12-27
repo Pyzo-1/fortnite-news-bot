@@ -759,6 +759,7 @@
     "EID_MowerSeemSoot",
     "EID_PsychicAioli",
     "EID_RazorCurate",
+    "EID_RuffRiders",
     "EID_SandedFerry",
     "EID_ShoeShine",
     "EID_SplitSundae_Intro",
@@ -967,7 +968,7 @@
     "Wrap_TrapsOven",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "319b667bea3913ef",
+  "leaks_hash": "44045911ce697e62",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
