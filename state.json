@@ -769,6 +769,7 @@
     "EID_TinkerHale_Intro",
     "EID_TinkerHale_Joiner",
     "EID_TinkerHale_Leader",
+    "EID_TopsyTurvy",
     "EID_ToteYurt",
     "EID_VelvetMoth",
     "EID_WhistleSlogan",
@@ -968,7 +969,7 @@
     "Wrap_TrapsOven",
     "loadingscreen_delilahthw5"
   ],
-  "leaks_hash": "d44ab1e825d52203",
+  "leaks_hash": "7eeec06bd4f8f330",
   "news_ids": [
     "0217aee4ab7cbfa5cfd922bf9540ec3f",
     "089087ad247788af11ab449eef899094",
@@ -991,6 +992,7 @@
     "6a6330679a1760b6cbc347a06c6ac757",
     "7f6c9660a4ac551258e431938015b0fd",
     "8ae13b2281c133be0c16bcec01769ba1",
+    "956da2cf56cfafe0f55c6b4c7d633b33",
     "96c78f2fe98ce4f4b3364834f36b86e4",
     "9dc5755951ee1385ff39d4b060ecdfee",
     "a01d6cca219957187e1cef5aad0fc6cf",
